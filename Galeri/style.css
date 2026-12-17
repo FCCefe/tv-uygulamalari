@@ -1,0 +1,186 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #1a1513;
+  color: #f2eadb;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: none;
+}
+
+/* Muze duvari */
+#wall {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 2px, rgba(0, 0, 0, 0.012) 2px 5px),
+    radial-gradient(ellipse at 50% 35%, #4a3a31 0%, #2c2320 55%, #171210 100%);
+}
+/* Tavandan vuran spot isigi */
+#light {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 8%, rgba(255, 236, 200, 0.16), rgba(255, 236, 200, 0) 70%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+#stage {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.artwork {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.985);
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.artwork.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.frame {
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 10px 22px rgba(0, 0, 0, 0.45);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.mat { box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.mat img {
+  display: block;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Cerceve cesitleri ---------- */
+
+/* Yaldiz, oymali */
+.f-gold {
+  background: linear-gradient(135deg, #7a5521 0%, #e8c46a 18%, #fff0b8 26%, #b98a35 40%, #f0d27c 58%, #8c6125 74%, #d9b15a 88%, #6e4b1c 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 240, 190, 0.55), inset 0 0 0 9px rgba(120, 82, 30, 0.55), inset 0 0 0 12px rgba(255, 232, 160, 0.5);
+}
+.f-gold::before {
+  top: 13px; left: 13px; right: 13px; bottom: 13px;
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #b4852f 0 6px, #f6dc8e 6px 10px, #8a5f22 10px 14px) 6;
+}
+.f-gold .mat { background: linear-gradient(160deg, #f3ecdc, #e4d9c2); }
+
+/* Barok, genis koyu altin */
+.f-baroque {
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 230, 150, 0.18) 0 3px, rgba(90, 55, 15, 0.18) 3px 7px),
+    linear-gradient(135deg, #4d3210 0%, #c9993f 15%, #f7dd94 22%, #8a5d1f 35%, #d6ab55 55%, #5e3d12 70%, #e3bd6b 85%, #3f2a0d 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 0 0 3px rgba(255, 236, 170, 0.6), inset 0 0 0 16px rgba(70, 45, 12, 0.45), inset 0 0 0 20px rgba(240, 205, 120, 0.6), inset 0 0 18px 26px rgba(40, 24, 6, 0.35);
+}
+.f-baroque::before {
+  top: 24px; left: 24px; right: 24px; bottom: 24px;
+  border: 8px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #f3d686 0 5px, #9a6a24 5px 9px, #e2bb64 9px 14px, #5f3e12 14px 17px) 8;
+}
+.f-baroque .mat { background: linear-gradient(160deg, #2c2018, #1d1510); box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.7); }
+
+/* Koyu ceviz agaci */
+.f-walnut {
+  background:
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.12) 0 2px, rgba(255, 255, 255, 0.03) 2px 7px, rgba(0, 0, 0, 0.08) 7px 11px),
+    linear-gradient(135deg, #3b2416, #5a3823 40%, #2e1c11 70%, #4a2e1c);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 220, 180, 0.12), inset 0 0 0 10px rgba(0, 0, 0, 0.25), inset 0 2px 0 12px rgba(255, 210, 160, 0.08);
+}
+.f-walnut .mat { background: linear-gradient(160deg, #efe7d6, #ddd2bc); }
+
+/* Acik mese */
+.f-oak {
+  background:
+    repeating-linear-gradient(88deg, rgba(120, 80, 30, 0.14) 0 3px, rgba(255, 255, 255, 0.06) 3px 9px),
+    linear-gradient(135deg, #b88a55, #d8b27c 40%, #a97a45 75%, #c99d66);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 2px rgba(255, 240, 210, 0.35), inset 0 0 0 8px rgba(110, 70, 30, 0.25);
+}
+.f-oak .mat { background: #f6f2ea; }
+
+/* Gumus */
+.f-silver {
+  background: linear-gradient(135deg, #6f737a 0%, #d9dde2 18%, #ffffff 26%, #9a9fa6 42%, #e6e9ec 60%, #7b8087 76%, #cfd3d8 90%, #5f636a 100%);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 255, 255, 0.7), inset 0 0 0 8px rgba(80, 85, 92, 0.4), inset 0 0 0 10px rgba(240, 242, 245, 0.6);
+}
+.f-silver::before {
+  top: 12px; left: 12px; right: 12px; bottom: 12px;
+  border: 4px solid transparent;
+  border-image: repeating-linear-gradient(45deg, #8b9097 0 4px, #f4f6f8 4px 7px) 4;
+}
+.f-silver .mat { background: linear-gradient(160deg, #f4f4f2, #e2e2de); }
+
+/* Siyah modern, ince */
+.f-black {
+  background: linear-gradient(135deg, #1b1b1d, #2b2b2f 50%, #121214);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.f-black .mat { background: #fbfaf7; }
+
+/* Beyaz galeri */
+.f-white {
+  background: linear-gradient(135deg, #f4f3ef, #ffffff 45%, #e6e4de);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.1), inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+}
+.f-white .mat { background: #ffffff; }
+
+/* Cercevesiz tuval, duvara asili */
+.f-canvas { background: transparent; box-shadow: none; }
+.f-canvas .mat { background: transparent; box-shadow: none; }
+.f-canvas .mat img { box-shadow: 0 30px 70px rgba(0, 0, 0, 0.75), 6px 6px 0 rgba(0, 0, 0, 0.25); }
+
+/* Pirinc etiket */
+#plaque {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  min-width: 420px;
+  max-width: 1100px;
+  padding: 14px 40px 16px;
+  text-align: center;
+  color: #2b1d0c;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #f1d68e 0%, #c9a24f 45%, #e8c879 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 250, 220, 0.8), inset 0 -1px 0 rgba(90, 60, 20, 0.5);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#plaque.show { opacity: 1; }
+#pTitle { font-size: 28px; font-weight: bold; letter-spacing: 0.5px; }
+#pArtist { font-size: 21px; margin-top: 4px; font-style: italic; }
+
+#hud {
+  position: fixed;
+  top: 36px;
+  right: 50px;
+  display: flex;
+  gap: 24px;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  color: rgba(242, 234, 219, 0.75);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+#hud.show { opacity: 1; }
+
+#status {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 34px;
+  color: rgba(242, 234, 219, 0.8);
+  transform: translateY(-50%);
+}
+#status:empty { display: none; }

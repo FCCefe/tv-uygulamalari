@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>WindowSwap</title>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; background: #0b0b0e; color: #ececf1;
+    font-family: "SamsungOne", Arial, sans-serif; display: flex; align-items: center; justify-content: center; }
+  .box { text-align: center; }
+  .box img { width: 160px; height: 160px; }
+  .box p { font-size: 34px; color: #9a9aa6; margin-top: 28px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="icon.png" alt="">
+    <p>WindowSwap açılıyor…</p>
+  </div>
+<script>
+/* Linki Samsung'un kendi tarayicisinda acar; acilamazsa bu uygulamanin icinde yukler. */
+(function () {
+  var URL = 'https://www.window-swap.com/';
+  var opened = false;
+  function openInside() {
+    if (opened) return;
+    opened = true;
+    window.location.replace(URL);
+  }
+  function closeSelf() {
+    try { tizen.application.getCurrentApplication().exit(); } catch (e) {}
+  }
+  try {
+    var control = new tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', URL);
+    tizen.application.launchAppControl(control, null, function () {
+      opened = true;
+      setTimeout(closeSelf, 1500);
+    }, openInside);
+  } catch (e) {
+    openInside();
+  }
+  setTimeout(openInside, 4000);
+})();
+</script>
+</body>
+</html>

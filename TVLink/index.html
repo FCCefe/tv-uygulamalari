@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>TV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="bg"></div>
+
+  <section id="browse">
+    <header>
+      <div>
+        <h1>TV</h1>
+        <p id="sub">Türkiye kanalları yükleniyor…</p>
+      </div>
+      <div id="clock"></div>
+    </header>
+    <div id="viewport">
+      <div id="grid"></div>
+    </div>
+    <footer>
+      <span><b class="k">OK</b> İzle</span>
+      <span><b class="k yellow"></b> Favori</span>
+      <span><b class="k">CH ▲▼</b> İzlerken kanal değiştir</span>
+      <span><b class="k">Geri</b> Listeye dön</span>
+    </footer>
+  </section>
+
+  <section id="player" hidden>
+    <video id="video" autoplay playsinline></video>
+    <div id="osd">
+      <img id="osdLogo" alt="">
+      <div>
+        <div id="osdName"></div>
+        <div id="osdState"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <script src="main.js"></script>
+</body>
+</html>
